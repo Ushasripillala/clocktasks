@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top left, #73d2de, #2f80ed 25%, #6a4ad6 60%, #1b1e3b 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #ffffff;
+        }
+
+        #clock {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: 6px;
+            padding: 30px 40px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="clock"></h1>
+    <script>
+        function clock(){
+            let now=new Date();
+            let h=now.getHours();
+            let m=now.getMinutes();
+            let s=now.getSeconds();
+            let meer="AM";
+            if(h>12){
+                h=h-12;
+            }
+            if(h<12){
+                meer= "AM";
+            }
+            if(h>=12){
+                meer= "PM";
+            }
+            if(h<10){
+                h="0"+h;
+            }
+            if(m<10){
+                m="0"+m;
+            }
+            if(s<10){
+                s="0"+s;
+            }
+            document.getElementById("clock").innerHTML=h+":"+m+":"+s+" "+meer;
+        }
+        setInterval(clock,1000);
+        clock();
+    </script>
+</body>
+</html>
